@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Aero.Crm.Core/Aero.Crm.Core.fsproj" />
+    <ProjectReference Include="../Aero.Crm.Sable.Data/Aero.Crm.Sable.Data.csproj" />
+    <Compile Include="WorkspaceRelationships.fs" />
+    <Compile Include="ContractContacts.fs" />
+    <Compile Include="ContractVendors.fs" />
+    <Compile Include="WorkspaceBoard.fs" />
+  </ItemGroup>
+</Project>

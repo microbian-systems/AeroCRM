@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <!-- The CMS supplies Razor components from referenced projects. Include the framework scripts in this host. -->
+    <RequiresAspNetWebAssets>true</RequiresAspNetWebAssets>
+    <AeroCmsSourceRoot Condition="'$(AeroCmsSourceRoot)' == ''">$(MSBuildThisFileDirectory)../../AeroCMS</AeroCmsSourceRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(AeroCmsSourceRoot)/src/Aero.Cms.Web.Bootstrap/Aero.Cms.Web.Bootstrap.csproj" />
+    <ProjectReference Include="$(AeroCmsSourceRoot)/src/Aero.Cms.Hosting.Defaults/Aero.Cms.Hosting.Defaults.csproj" />
+    <ProjectReference Include="../Aero.Crm.Sable/Aero.Crm.Sable.fsproj" />
+    <Compile Include="CrmTenantStores.fs" />
+    <Compile Include="CrmRoutes.fs" />
+    <Compile Include="CrmWebsite.fs" />
+    <Compile Include="Program.fs" />
+  </ItemGroup>
+  <Target Name="VerifyAeroCmsSource" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(AeroCmsSourceRoot)/src/Aero.Cms.Web.Bootstrap/Aero.Cms.Web.Bootstrap.csproj')"
+           Text="Set AeroCmsSourceRoot to an AeroCMS checkout with its pinned dependencies initialized." />
+  </Target>
+</Project>

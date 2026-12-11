@@ -1,0 +1,61 @@
+---
+import { demoDay, owners, stages } from '../crm/model';
+---
+<dialog class="dialog" id="workspace-editor" aria-labelledby="editor-title">
+  <header class="dialog-header">
+    <h2 id="editor-title"></h2>
+    <button class="icon-button" type="button" data-close-dialog aria-label="Close form">×</button>
+  </header>
+  <form data-editor-form="follow-up" hidden>
+    <label>Follow-up<input name="title" required maxlength="160" /></label>
+    <label>Contact<select name="personId" required></select></label>
+    <div class="form-row">
+      <label>Due date<input name="due" type="date" value={demoDay} min="2000-01-01" max="2099-12-31" required /></label>
+      <label>Owner<select name="owner">{owners.map(owner => <option>{owner}</option>)}</select></label>
+    </div>
+    <footer><button type="button" class="button" data-close-dialog>Cancel</button><button class="button primary" type="submit">Save follow-up</button></footer>
+  </form>
+  <form data-editor-form="contact" hidden>
+    <label>Name<input name="name" required maxlength="100" /></label>
+    <div class="form-row">
+      <label>Company<input name="company" required maxlength="120" /></label>
+      <label>Role<input name="role" maxlength="120" /></label>
+    </div>
+    <label>Email<input name="email" type="email" maxlength="254" /></label>
+    <label>Owner<select name="owner">{owners.map(owner => <option>{owner}</option>)}</select></label>
+    <footer><button type="button" class="button" data-close-dialog>Cancel</button><button class="button primary" type="submit">Save contact</button></footer>
+  </form>
+  <form data-editor-form="activity" hidden>
+    <p class="muted" data-activity-contact></p>
+    <label><span data-activity-label>Note</span><textarea name="text" rows="5" required maxlength="2500"></textarea></label>
+    <footer><button type="button" class="button" data-close-dialog>Cancel</button><button class="button primary" type="submit">Save activity</button></footer>
+  </form>
+  <form data-editor-form="deal" hidden>
+    <label>Opportunity<input name="title" required maxlength="160" /></label>
+    <label>Contact<select name="personId" required></select></label>
+    <div class="form-row">
+      <label>Amount (USD)<input name="amount" type="number" min="0" max="1000000000" step="0.01" value="0" required /></label>
+      <label>Stage<select name="stage">{stages.slice(0, 4).map(stage => <option>{stage}</option>)}</select></label>
+    </div>
+    <label>Owner<select name="owner">{owners.map(owner => <option>{owner}</option>)}</select></label>
+    <label>Next step<input name="next" required maxlength="160" /></label>
+    <label>Due date<input name="due" type="date" value={demoDay} min="2000-01-01" max="2099-12-31" required /></label>
+    <footer><button type="button" class="button" data-close-dialog>Cancel</button><button class="button primary" type="submit">Save opportunity</button></footer>
+  </form>
+</dialog>
+<dialog class="dialog search-dialog" id="workspace-search" aria-labelledby="search-title">
+  <header class="dialog-header">
+    <h2 id="search-title" data-search-title>Search workspace</h2>
+    <button class="icon-button" type="button" data-close-dialog aria-label="Close search">×</button>
+  </header>
+  <label class="sr-only" for="global-query">Search workspace</label>
+  <input type="search" id="global-query" data-global-query placeholder="Name, company, or opportunity" autocomplete="off" />
+  <ul class="search-results" aria-label="Search results" data-search-results></ul>
+</dialog>
+<dialog class="dialog" id="workspace-information" aria-labelledby="information-title">
+  <header class="dialog-header">
+    <h2 id="information-title" data-information-title></h2>
+    <button class="icon-button" type="button" data-close-dialog aria-label="Close information">×</button>
+  </header>
+  <p class="information-description" data-information-description></p>
+</dialog>

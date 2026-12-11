@@ -1,0 +1,75 @@
+---
+import CrmIcon from '../components/CrmIcon.astro';
+import WorkspaceDialogs from '../components/WorkspaceDialogs.astro';
+import '@fontsource-variable/geist';
+import '../styles/relationships.css';
+import { connected, workspacePath } from '../crm/model';
+
+interface Props { title: string; active: 'today' | 'people' | 'pipeline' }
+const { title, active } = Astro.props;
+const navigation = [
+  { page: 'today', label: 'Today', icon: 'calendar', url: '/' },
+  { page: 'people', label: 'People', icon: 'people', url: '/people/' },
+  { page: 'companies', label: 'Companies', icon: 'company' },
+  { page: 'pipeline', label: 'Pipeline', icon: 'pipeline', url: '/pipeline/' },
+  { page: 'follow-ups', label: 'Follow-ups', icon: 'follow', url: '/?scope=team' },
+] as const;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>{title} · AeroCRM</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to main content</a>
+    <div class="workspace-shell">
+      <aside id="workspace-nav" class="workspace-nav">
+        <a class="brand" href={workspacePath('/')} aria-label="AeroCRM home">
+          <span class="brand-mark"><CrmIcon name="logo" /></span>
+          <span><strong>AeroCRM</strong><small data-workspace-name>{connected ? 'Workspace' : 'Northstar Studio'}</small></span>
+        </a>
+        <nav aria-label="Workspace">
+          {navigation.map(item => 'url' in item ? (
+            <a href={workspacePath(item.url)} class="nav-item" aria-current={item.page === active && item.page !== 'today' ? 'page' : undefined} data-nav-page={item.page}>
+              <CrmIcon name={item.icon} />{item.label}
+            </a>
+          ) : (
+            <button class="nav-item" type="button" data-open-search="companies"><CrmIcon name={item.icon} />{item.label}</button>
+          ))}
+        </nav>
+        <div class="nav-footer">
+          <button class="nav-item" type="button" data-information="settings"><CrmIcon name="settings" />Settings</button>
+          <div class="profile">
+            <span class="avatar" aria-hidden="true" data-member-initials>{connected ? '—' : 'MC'}</span>
+            <span><strong data-member-name>{connected ? 'Workspace member' : 'Maya Chen'}</strong><small>{connected ? 'Member' : 'Account Lead'}</small></span>
+          </div>
+        </div>
+      </aside>
+      <div class="workspace-body">
+        <header class="topbar">
+          <button class="icon-button mobile-menu" type="button" aria-label="Toggle workspace navigation" aria-expanded="false" aria-controls="workspace-nav" data-menu-toggle>
+            <CrmIcon name="menu" />
+          </button>
+          <button class="global-search" type="button" data-open-search="all" aria-label="Search workspace" aria-keyshortcuts="Control+K Meta+K">
+            <CrmIcon name="search" /><span>Search people, companies, or opportunities</span><kbd data-search-shortcut>Ctrl+K</kbd>
+          </button>
+          <div class="topbar-actions">
+            <button class="button assistant" type="button" data-information="assistant" aria-label="Ask AeroCRM"><CrmIcon name="spark" /><span>Ask AeroCRM</span></button>
+            <span class="avatar" data-member-initials aria-hidden="true">{connected ? '—' : 'MC'}</span>
+            {connected && <button type="button" class="button" data-sign-out>Sign out</button>}
+          </div>
+        </header>
+        <main id="main" tabindex="-1">
+          {connected && <p class="empty" role="status" data-workspace-loading>Loading your workspace…</p>}
+          <div data-workspace-content hidden={connected}><slot /></div>
+        </main>
+      </div>
+    </div>
+    <div class="feedback" role="status" aria-live="polite" data-feedback></div>
+    <WorkspaceDialogs />
+    <script src="../crm/shell.ts"></script>
+  </body>
+</html>

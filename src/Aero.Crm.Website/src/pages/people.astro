@@ -1,0 +1,41 @@
+---
+import WorkspaceLayout from '../layouts/WorkspaceLayout.astro';
+import CrmIcon from '../components/CrmIcon.astro';
+import { owners } from '../crm/model';
+---
+<WorkspaceLayout title="People" active="people">
+  <div class="people-layout" data-people-page>
+    <section class="people-directory" aria-labelledby="people-heading">
+      <div class="people-toolbar">
+        <div class="page-heading compact-heading">
+          <div class="heading-with-count"><h1 id="people-heading">People</h1><span class="muted" data-people-count></span></div>
+          <button type="button" class="button primary" data-editor="contact"><CrmIcon name="plus" />New contact</button>
+        </div>
+        <div class="segments" aria-label="Contact views" role="group">
+          <button type="button" data-people-view="all" aria-pressed="true">All contacts</button>
+          <button type="button" data-people-view="mine" aria-pressed="false">My contacts</button>
+          <button type="button" data-people-view="follow-up" aria-pressed="false">Needs follow-up</button>
+        </div>
+        <div class="filters">
+          <label class="filter-search">
+            <CrmIcon name="search" /><span class="sr-only">Filter contacts</span>
+            <input type="search" data-people-search placeholder="Name, company, or email" />
+          </label>
+          <label class="select-filter">Owner
+            <select data-people-owner data-member-filter aria-label="Filter by contact owner"><option value="">All</option>{owners.map(owner => <option>{owner}</option>)}</select>
+          </label>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="people-table">
+          <caption class="sr-only">Workspace contacts</caption>
+          <thead><tr><th scope="col">Name</th><th scope="col">Company</th><th scope="col">Owner</th><th scope="col">Next follow-up</th></tr></thead>
+          <tbody data-people-results></tbody>
+        </table>
+      </div>
+      <p class="empty" role="status" data-people-empty hidden>No contacts match these filters.</p>
+    </section>
+    <aside class="contact-panel" data-person-panel aria-label="Contact details" hidden></aside>
+  </div>
+  <script src="../crm/people.ts"></script>
+</WorkspaceLayout>

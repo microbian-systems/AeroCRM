@@ -1,0 +1,35 @@
+---
+import WorkspaceLayout from '../layouts/WorkspaceLayout.astro';
+import CrmIcon from '../components/CrmIcon.astro';
+import { demoDay } from '../crm/model';
+const dayLabel = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' })
+  .format(new Date(demoDay + 'T00:00:00Z'));
+---
+<WorkspaceLayout title="Today" active="today">
+  <section class="page-pad today-page" data-today-page aria-labelledby="today-heading">
+    <header class="page-heading">
+      <div><h1 id="today-heading">Today</h1><p class="muted" data-workspace-date>{dayLabel}</p></div>
+      <button type="button" class="button primary" data-editor="follow-up"><CrmIcon name="plus" />New follow-up</button>
+    </header>
+    <div class="today-layout">
+      <div>
+        <div class="today-toolbar">
+          <div class="scope-tabs" aria-label="Follow-up scope" role="group">
+            <button type="button" data-scope="mine" aria-pressed="true">Mine</button>
+            <button type="button" data-scope="team" aria-pressed="false">Team</button>
+          </div>
+          <span class="muted" aria-live="polite" data-task-count></span>
+        </div>
+        <h2 class="sr-only">Open follow-ups</h2>
+        <div data-task-groups></div>
+        <p class="empty" role="status" data-tasks-empty hidden>No open follow-ups in this view.</p>
+        <section class="recent-activity" aria-labelledby="recent-heading">
+          <h2 id="recent-heading">Recent activity</h2>
+          <ul data-recent-activity></ul>
+        </section>
+      </div>
+      <aside class="task-context" data-task-context aria-label="Selected follow-up" hidden></aside>
+    </div>
+  </section>
+  <script src="../crm/today.ts"></script>
+</WorkspaceLayout>

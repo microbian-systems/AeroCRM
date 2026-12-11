@@ -1,0 +1,31 @@
+---
+import WorkspaceLayout from '../layouts/WorkspaceLayout.astro';
+import CrmIcon from '../components/CrmIcon.astro';
+import { owners, stages } from '../crm/model';
+---
+<WorkspaceLayout title="Pipeline" active="pipeline">
+  <section class="page-pad pipeline-page" data-pipeline-page aria-labelledby="pipeline-heading">
+    <header class="page-heading">
+      <div><h1 id="pipeline-heading">Pipeline</h1><p class="muted" data-pipeline-summary aria-live="polite"></p></div>
+      <button type="button" class="button primary" data-editor="deal"><CrmIcon name="plus" />New opportunity</button>
+    </header>
+    <div class="pipeline-toolbar">
+      <div class="segments" aria-label="Pipeline layout" role="group">
+        <button type="button" data-pipeline-view="board" aria-pressed="true">Board</button>
+        <button type="button" data-pipeline-view="list" aria-pressed="false">List</button>
+      </div>
+      <label class="select-filter">Owner
+        <select data-pipeline-owner data-member-filter aria-label="Filter by opportunity owner"><option value="">All owners</option>{owners.map(owner => <option>{owner}</option>)}</select>
+      </label>
+      <label class="select-filter">Stage
+        <select data-pipeline-stage aria-label="Filter by stage"><option value="">All stages</option>{stages.map(stage => <option>{stage}</option>)}</select>
+      </label>
+      <label class="select-filter status-filter">Status
+        <select data-pipeline-status aria-label="Filter by status"><option value="open">Open</option><option value="Won">Won</option><option value="Lost">Lost</option><option value="">All</option></select>
+      </label>
+    </div>
+    <div data-pipeline-results></div>
+    <p class="empty" data-pipeline-empty role="status" hidden>No opportunities match these filters.</p>
+  </section>
+  <script src="../crm/pipeline.ts"></script>
+</WorkspaceLayout>

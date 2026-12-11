@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AeroCmsSourceRoot Condition="'$(AeroCmsSourceRoot)' == ''">$(MSBuildThisFileDirectory)../../AeroCMS</AeroCmsSourceRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(AeroCmsSourceRoot)/AeroDB/src/AeroDB.Sable/AeroDB.Sable.csproj" />
+    <ProjectReference Include="$(AeroCmsSourceRoot)/AeroDB/src/AeroDB.SourceGenerators/AeroDB.SourceGenerators.csproj"
+                      OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+  <Target Name="VerifyAeroCmsSource" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(AeroCmsSourceRoot)/AeroDB/src/AeroDB.Sable/AeroDB.Sable.csproj')"
+           Text="Set AeroCmsSourceRoot to an AeroCMS checkout with its pinned AeroDB dependency initialized." />
+  </Target>
+</Project>
